@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>「日本いいじゃん」新ジャンル調査</title>
+<style>
+:root{
+  --bg:#f6f5f2; --card:#ffffff; --ink:#1d1d1f; --sub:#6b6b70; --line:#e4e2dc;
+  --accent:#c4302b; --accent-soft:#fbe9e8; --good:#1f7a4d; --warn:#9a6a00; --mute:#8a8a8f;
+  --bar:#c4302b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#141416; --card:#1e1e21; --ink:#f2f2f4; --sub:#a1a1a8; --line:#2e2e33;
+    --accent:#ff5a52; --accent-soft:#3a1d1c; --good:#4fc68a; --warn:#e0b04a; --mute:#77777e; --bar:#ff5a52;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Hiragino Sans","Noto Sans JP",system-ui,sans-serif;font-size:16px;line-height:1.7}
+.wrap{max-width:1100px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:26px;margin:0 0 4px;line-height:1.35}
+h2{font-size:22px;margin:26px 0 10px;line-height:1.4}
+h3{font-size:18px;margin:20px 0 8px}
+.lead{color:var(--sub);font-size:14px;margin:0 0 18px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}
+.tabs a{padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px}
+.tabs a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:0 0 14px}
+.box.key{border:2px solid var(--accent)}
+.box ul,.box ol{margin:0;padding-left:1.3em}
+.box li{margin:5px 0}
+.box p{margin:6px 0}
+b,strong{color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:0 0 14px}
+th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--bg);font-size:13px;color:var(--sub);white-space:nowrap}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tw{overflow-x:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:10px}
+.card.pin{border:2px solid var(--accent)}
+.name{font-size:18px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.35}
+.name:hover{color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.stat{background:var(--bg);border-radius:8px;padding:6px 8px}
+.stat b{display:block;font-size:15px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stat span{font-size:11px;color:var(--sub)}
+.fmt{font-size:14px;color:var(--sub);margin:0}
+.bars{display:flex;flex-direction:column;gap:4px;font-size:12px}
+.bars .r{display:grid;grid-template-columns:62px 1fr 92px;gap:8px;align-items:center}
+.bars .t{height:12px;background:var(--bg);border-radius:6px;overflow:hidden}
+.bars .t i{display:block;height:100%;background:var(--bar);border-radius:6px}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--sub)}
+.vids{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.vids a{color:var(--ink);text-decoration:none;display:block}
+.vids a:hover .tt{color:var(--accent)}
+.thumb{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .v{position:absolute;right:4px;bottom:4px;background:rgba(0,0,0,.78);color:#fff;font-size:12px;font-weight:700;padding:1px 6px;border-radius:4px;font-variant-numeric:tabular-nums}
+.tt{font-size:13px;line-height:1.45;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.meta{font-size:12px;color:var(--sub)}
+.tpl{background:var(--bg);border-left:4px solid var(--accent);border-radius:6px;padding:10px 14px;margin:8px 0;font-size:15px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:999px;border:1px solid currentColor;margin-right:6px}
+.t-good{color:var(--good)} .t-warn{color:var(--warn)} .t-mute{color:var(--mute)}
+.note{color:var(--sub);font-size:12px;margin-top:28px}
+.src a{color:var(--sub);font-size:13px}
+.card .vids{grid-template-columns:repeat(3,1fr);gap:8px} .card .tt{font-size:11px;-webkit-line-clamp:2} .card .meta br,.card .vids .meta{display:none}
+section{display:none} section.on{display:block}
+@media (max-width:600px){ .stats{grid-template-columns:repeat(2,1fr)} h1{font-size:22px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">「日本いいじゃん」と思わせる新ジャンル調査</h1>
+  <p class="lead" id="lead"></p>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"><p class="meta">読み込み中…</p></main>
+  <p class="note" id="foot"></p>
+</div>
+<script>
+const TABS=[["summary","まとめ"],["types","9つの型"],["genres","ジャンルの実数"],["showa","昭和ルーティンの台本"],["gosenzo","ご先祖ラボの台本"],["apply","今のチャンネルへ"],["notes","数字の出どころ"]];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+const fmtN=n=>{n=Number(n)||0;if(n>=1e8)return(n/1e8).toFixed(1).replace(/\.0$/,"")+"億";if(n>=1e4)return(n/1e4).toFixed(n>=1e5?0:1).replace(/\.0$/,"")+"万";return n.toLocaleString("ja-JP")};
+const list=a=>`<ul>${(a||[]).map(x=>`<li>${md(x)}</li>`).join("")}</ul>`;
+const vids=a=>`<ul class="vids">${(a||[]).map(v=>`<li><a href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><span class="thumb"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"><span class="v">${fmtN(v.views)}回</span></span><div class="tt">${esc(v.title)}</div></a><div class="meta">${[v.author,v.date,v.min!=null?v.min+"分":""].filter(Boolean).map(esc).join("・")}${v.why?`<br>${md(v.why)}`:""}</div></li>`).join("")}</ul>`;
+const bars=(rows,label,val,sub)=>{const mx=Math.max(...rows.map(val),1);return `<div class="bars">${rows.map(r=>`<div class="r"><span>${esc(label(r))}</span><span class="t"><i style="width:${Math.max(2,val(r)/mx*100)}%"></i></span><span class="n">${sub(r)}</span></div>`).join("")}</div>`};
+const table=(head,rows)=>`<div class="tw"><table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>typeof c==="object"&&c&&c.num!=null?`<td class="num">${esc(c.num)}</td>`:`<td>${md(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+const box=(h,inner,cls="")=>`<div class="box ${cls}">${h?`<h3 style="margin-top:0">${esc(h)}</h3>`:""}${inner}</div>`;
+
+function chCard(c){
+  return `<div class="card ${c.pin?"pin":""}">
+    <a class="name" href="https://www.youtube.com/${esc(c.handle)}" target="_blank" rel="noopener">${esc(c.name)}</a>
+    <div class="stats"><div class="stat"><b>${fmtN(c.subs)}</b><span>登録者</span></div><div class="stat"><b>${fmtN(c.views)}</b><span>総再生</span></div><div class="stat"><b>${c.n_long}</b><span>ロング本数</span></div><div class="stat"><b>${esc((c.start||"").slice(0,7))}</b><span>1本目</span></div></div>
+    <p class="fmt">${md(c.note||"")}</p>
+    ${c.monthly&&c.monthly.length?`<div class="meta">月ごとの再生の中央値（直近${Math.min(6,c.monthly.length)}か月）</div>`+bars(c.monthly.slice(-6),r=>r.m,r=>r.median,r=>`${fmtN(r.median)}回・${r.n}本`):""}
+    ${c.top&&c.top.length?`<div class="meta">伸びた動画</div>`+vids(c.top.slice(0,3)):""}
+  </div>`;
+}
+
+function deep(d){
+  return `<h2>${esc(d.name)}：${esc(d.headline)}</h2>
+  ${box("",list(d.points),"key")}
+  <h3>伸び方の流れ</h3>${box("",list(d.timeline))}
+  ${d.formats?`<h3>型ごとの再生（中央値）</h3>`+table(["型","本数","中央値","メモ"],d.formats.map(f=>[f.name,{num:f.n+"本"},{num:fmtN(f.median)+"回"},f.note||""])):""}
+  <h3>池（題材ごとの需要）</h3>
+  ${table(["池","このチャンネルの本数","中央値","池の大きさ（検索上位5本の再生）","検索した言葉"],d.ponds.map(p=>[p.name,{num:p.n+"本"},{num:fmtN(p.median)+"回"},`${fmtN(p.size)}回（${p.score}点）`,p.q]))}
+  ${box("池の読み方",list(d.pond_notes))}
+  <h3>台本の型</h3>
+  ${table(["部分","作り方"],d.script.map(s=>[s.part,s.how]))}
+  <h3>そのまま使える穴埋めテンプレ（冒頭）</h3>
+  ${d.templates.map(t=>`<div class="tpl">${md(t)}</div>`).join("")}
+  ${(d.insights||[]).map(s=>box(s.h,list(s.items))).join("")}
+  <h3>伸びた動画</h3>${vids(d.top)}
+  `;
+}
+
+function render(D){
+  document.getElementById("lead").innerHTML=md(D.lead);
+  document.getElementById("foot").innerHTML=md(D.foot);
+  const S={};
+  S.summary=`<h2>結論</h2>${box("",list(D.summary.points),"key")}
+    <h3>次の一手</h3>${box("",list(D.summary.next))}
+    <h3>いちばん大事な注意</h3>${box("",list(D.summary.cautions))}`;
+  S.types=`<h2>「日本いいじゃん」と思わせる9つの型</h2><p class="lead">${md(D.types_note)}</p>
+    ${table(["#","型","どう感じさせるか","伸びの根拠","今の作り方に合うか"],D.types.map(t=>[{num:t.no},`**${t.name}**`,t.feel,t.evidence,t.fit]))}
+    ${box("型ごとの見立て",list(D.types_analysis))}
+    <div class="src">${box("参照元（外部サイトの推定値）",`<ul>${D.types_sources.map(s=>`<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join("")}</ul>`)}</div>`;
+  S.genres=`<h2>ジャンルの実数（YouTube から取得）</h2>
+    ${D.genres.map(g=>`<h3>${esc(g.name)}</h3>
+      <div class="stats" style="margin:0 0 14px"><div class="stat"><b>${g.n}本</b><span>調べた動画</span></div><div class="stat"><b>${g.channels}</b><span>チャンネル</span></div><div class="stat"><b>${fmtN(g.median)}回</b><span>再生の中央値</span></div><div class="stat"><b style="font-size:12px">${esc(g.keywords.join(" / "))}</b><span>検索した言葉</span></div></div>
+      ${box("",list(g.points))}
+      <div class="grid">${D.channels.filter(c=>c.group===g.name).map(chCard).join("")}</div>`).join("")}
+    <h3>両ジャンルに共通すること</h3>${box("",list(D.genre_common))}`;
+  S.showa=deep(D.deep.showa);
+  S.gosenzo=deep(D.deep.gosenzo);
+  S.apply=`<h2>今のチャンネル（日本すごいよ）への当てはめ</h2>${box("",list(D.apply.points),"key")}
+    <h3>2つの型の比べ方</h3>${table(["","昭和ルーティン型（一生の物語）","ご先祖ラボ型（なぜの謎解き）"],D.apply.compare.map(r=>[`**${r[0]}**`,r[1],r[2]]))}
+    <h3>まず試すなら</h3>${box("",list(D.apply.trials))}`;
+  S.notes=`<h2>数字の出どころと注意</h2>${box("",list(D.caveats))}`;
+  const nav=document.getElementById("tabs"), main=document.getElementById("main");
+  nav.innerHTML=TABS.map(([k,l])=>`<a href="#${k}" data-k="${k}">${l}</a>`).join("");
+  main.innerHTML=TABS.map(([k])=>`<section id="s-${k}">${S[k]||""}</section>`).join("");
+  const view=()=>{const k=(location.hash||"#summary").slice(1);const kk=S[k]?k:"summary";
+    document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id==="s-"+kk));
+    document.querySelectorAll(".tabs a").forEach(a=>a.classList.toggle("on",a.dataset.k===kk));};
+  window.addEventListener("hashchange",()=>{view();window.scrollTo(0,0)}); view();
+}
+fetch("data.json?"+Date.now()).then(r=>r.json()).then(render).catch(e=>{document.getElementById("main").innerHTML=`<p>data.json を読めませんでした: ${esc(e)}</p>`});
+</script>
+</body>
+</html>
